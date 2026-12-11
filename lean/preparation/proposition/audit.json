@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is outside Definition Two dot One, and bond dimension one, physical dimension one, and at most two sites are excluded by the conjecture.",
+      "clause": "parameter-domain",
+      "conclusion": "For each admissible triple the consequent is a conditional about the entire image in its own coefficient space.",
+      "definitions": "The bond dimension indexes the rows and columns, the physical dimension indexes the matrix alphabet, and the number of sites indexes the words.",
+      "dependencies": "Definition Two dot One fixes the parameter meanings, and Proposition Two dot Eight fixes precisely the exceptional cases.",
+      "hypotheses": "The strict lower bounds on all three parameters imply positivity and are exactly the complement of the three exceptions in Proposition Two dot Eight.",
+      "nonvacuity": "Bond dimension two, physical dimension two, and three sites provide an admissible triple with a closed image by Theorem Three dot One.",
+      "quantifiers": "The proposition quantifies over every triple of natural numbers in the order bond dimension, physical dimension, and number of sites.",
+      "scope_and_credit": "These quantifiers belong to the authors’ Conjecture Three dot Seven on page nine of the preprint, a separately stated part of the general closedness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The labels run from zero through one less than the physical dimension. The strict site bound places the definition outside the exceptional short words.",
+      "clause": "uniform-trace-image",
+      "conclusion": "The range of the trace map is the set of tensors exactly represented by the ordered products in Equation One.",
+      "definitions": "The finite word basis identifies a tensor with its coefficient function. The list in ascending site order is multiplied as square matrices and then traced.",
+      "dependencies": "Definition Two dot One and Equation One supply the trace and the shared tuple. The Lean fragment uses finite indexing, matrix multiplication and the ordinary trace.",
+      "hypotheses": "Each matrix has arbitrary complex entries, and every site uses the same tuple. The fixed triple satisfies the three strict bounds in the outer declaration.",
+      "nonvacuity": "The all-zero tuple produces the zero tensor, and taking the first matrix to be the identity produces a nonzero constant-word coefficient for admissible dimensions.",
+      "quantifiers": "A single tuple of matrices ranges over every choice for a fixed triple, and every output coefficient is indexed by an entire word of site labels.",
+      "scope_and_credit": "The authors’ affine trace parametrization takes its raw image. The conjecture concerns exact representability at that same fixed bond dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cyclic shifts suffice for the source subspace. The site bound preserves the original exclusion of the one-site and two-site cases.",
+      "clause": "cyclic-fixed-space",
+      "conclusion": "The set of coefficient functions satisfying the rotation condition is the underlying set of the cyclic tensor subspace of the source.",
+      "definitions": "Precomposition with the cyclic permutation of sites rotates a word. Invariance under this generator gives invariance under each of its powers, hence all cyclic shifts.",
+      "dependencies": "Page five identifies the cyclic subspace and the cyclic trace property. The corresponding Lean carrier uses finite word functions and site rotation.",
+      "hypotheses": "The construction uses complex coefficients and the same site and alphabet dimensions on both sides of the coordinate equality.",
+      "nonvacuity": "A coefficient function supported on a constant word is cyclically invariant and can take a nonzero value there for every admissible triple.",
+      "quantifiers": "For each admissible triple, membership requires the coordinate equality for every word in the finite alphabet of the prescribed length.",
+      "scope_and_credit": "The cyclic codomain has the meaning given on page five by Czapliński, Michałek and Seynnaeve and is used again in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusions of Proposition Two dot Eight apply to the quantifier independently of the topology used to express the premise.",
+      "clause": "euclidean-closedness",
+      "conclusion": "Euclidean closedness of the raw image expresses the source premise because the Euclidean and Zariski closures coincide for this image.",
+      "definitions": "The finite word coordinate space carries the product of the usual complex topologies, which is the usual Euclidean topology of the tensor space.",
+      "dependencies": "The needed topology correspondence comes from the paper on page five. It explains the choice of the standard closed-set predicate on the complex coefficient space.",
+      "hypotheses": "The matrix field is the complex numbers, and the source map is polynomial. Its constructible image has the two coincident closures described on page five.",
+      "nonvacuity": "Theorem Three dot One and its proof give a closed trace image for bond dimension two, physical dimension two, and three sites.",
+      "quantifiers": "For each admissible triple the antecedent is closedness of its full trace image in the ambient space of all complex tensor coordinates.",
+      "scope_and_credit": "The original authors discuss closedness of the trace image itself. Both language versions explicitly choose the usual Euclidean topology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implications omit precisely the parameter regimes in Proposition Two dot Eight. In particular the two-site rank example lies outside the statement.",
+      "clause": "closed-image-fills-cyclic-space",
+      "conclusion": "The words only closed if put closedness in the antecedent and equality with the full cyclic space in the consequent, exactly as in the Lean declaration.",
+      "definitions": "The two sets in the equality are the range of the ordered trace parametrization and the fixed space of cyclic rotation on coefficient functions.",
+      "dependencies": "Conjecture Three dot Seven supplies this direction. Cyclic trace invariance gives containment and Corollary Two dot Five records the reverse implication.",
+      "hypotheses": "The premise of this implication is closedness of the trace image. The enclosing universal statement retains all three strict parameter bounds.",
+      "nonvacuity": "The closed and surjective three-site example in the bond-dimension-two case meets the bounds and satisfies both the premise and the equality.",
+      "quantifiers": "The implication is required for every admissible triple. For that triple the equality entails an exact representing tuple for each cyclic tensor.",
+      "scope_and_credit": "The paper credits Czapliński, Michałek and Seynnaeve for the conjecture. The registered expected-dimension refutation concerns a separate conjecture with different scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ab488f314acbbbc4885b3db557383c4b65dfef5bc8bcee3e44079d286d5a1c6",
+  "repository": "lean4human/L4H-20261211-093240-3A01-ClosedUniformMatrixProductStatesFillCyclicTensorSpace",
+  "reviewer_operation": "site-review-QQyjM7RGJbnrsI3mGNF2ztMx_hopcZjXSBM6bfxlYug",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version gives the complete conjecture in section three on page nine. Its reference to Proposition Two dot Eight identifies all excluded parameter regimes. Definition Two dot One fixes the unrestricted uniform trace image, and page five defines the cyclic space and equates the two closures. The five anchors cover the parameter domain, the trace image, the cyclic space, the topology of the premise, and the direction and equality claimed for every admissible triple. The word-coordinate model preserves the order of the factors and the cyclic action. Neither the separately posed full classification nor the separately numbered expected-dimension assertion is an extra obligation of Conjecture Three dot Seven.",
+  "source_digest": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410",
+  "target_id": "proposition"
+}
