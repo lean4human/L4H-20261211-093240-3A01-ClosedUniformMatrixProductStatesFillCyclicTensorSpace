@@ -24,6 +24,30 @@
           "value": "该猜想若成立，将说明在例外参数范围之外，迹像闭合等价于迹参数化对循环对称张量空间满射。它关心在固定键维数下，哪些循环对称张量能由各格点共用的一组矩阵精确表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts with positive integers and excludes unit bond dimension, unit physical dimension, and at most two sites. The Lean inequalities incorporate positivity and enforce exactly those exclusions.",
+        "correspondence": {
+          "conclusion": "The full trace image equals the entire cyclic fixed space. Thus each cyclic tensor has an exact representation with one shared tuple at the same fixed dimensions.",
+          "correspondence": "The ordered tensor basis identifies complex tensors with functions on site words. Ordered list products reproduce the trace coefficients, and precomposition by a generating site rotation gives the coefficient fixed-space condition.",
+          "definitions": "Definition Two dot One gives one shared tuple of arbitrary complex square matrices and its ordered trace product. Page five gives the cyclic subspace and identifies the two closures of the constructible image.",
+          "hypotheses": "The bond and physical dimensions exceed one and the number of sites exceeds two. The assumption at an admissible triple is that the full trace image is closed in the usual topology.",
+          "reviewer": "site-review-QQyjM7RGJbnrsI3mGNF2ztMx_hopcZjXSBM6bfxlYug",
+          "scope": "The target covers the separately numbered closedness conjecture within Question Two dot Three. It uses the original affine image, the exact exceptions, and the single implication stated in the conjecture.",
+          "source_statement": "Conjecture Three dot Seven on page nine of the first arXiv version states that outside Proposition Two dot Eight the uniform trace image is closed only if it fills the cyclic tensor space."
+        },
+        "dependencies": "The source definitions and the equality of the Euclidean and Zariski closures justify the models of the image and topology. The Lean statement uses Mathlib alone for finite types, complex matrices, traces, rotation and topology.",
+        "domains": "The parameters range over natural numbers subject to the strict bounds. Words are functions from the finite set of sites to the finite alphabet, with coefficients in the complex numbers and unrestricted complex matrix tuples.",
+        "evidence": {
+          "audit_sha256": "41ac5b3638742efa55f028e911c2215feea159977fc34adc0d17ff8df5048915",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ab488f314acbbbc4885b3db557383c4b65dfef5bc8bcee3e44079d286d5a1c6"
+        },
+        "nonvacuity": "The bond dimension two, physical dimension two, three-site example given in the proof of Theorem Three dot One lies in range and its image is closed because it fills the cyclic space.",
+        "preparer": "site-publication-fdde5047c8f0d59d9a64265b8476dc25b07f2fcf",
+        "reviewer": "site-review-QQyjM7RGJbnrsI3mGNF2ztMx_hopcZjXSBM6bfxlYug",
+        "source_sha256": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410",
+        "target_digest": "c0f8e74365bf129f10413819277054d24af7ed345162532fc0765ab8484a108d"
+      },
       "source": {
         "authors": [
           "Adam Czapliński",
@@ -36,7 +60,7 @@
         "revision": "fdde5047c8f0d59d9a64265b8476dc25b07f2fcf",
         "sha256": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c0f8e74365bf129f10413819277054d24af7ed345162532fc0765ab8484a108d"
     }
   }

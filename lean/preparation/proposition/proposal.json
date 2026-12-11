@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb C$. The bond dimension $D$, physical dimension $d$, and number of sites $N$ are positive integers with $D>1$, $d>1$, and $N>2$. Use the usual Euclidean topology of the complex tensor space.",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ D d N : ℕ, 1 < D → 1 < d → 2 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a tuple of complex matrices $M=(M_0,\\ldots,M_{d-1})$ with $M_a\\in\\mathbb C^{D\\times D}$, define\n$$\nT_{D,d,N}(M)=\\sum_{0\\le i_0,\\ldots,i_{N-1}<d}\\operatorname{tr}(M_{i_0}\\cdots M_{i_{N-1}})\\,e_{i_0}\\otimes\\cdots\\otimes e_{i_{N-1}},\n$$\nwhere $e_0,\\ldots,e_{d-1}$ is the standard basis of $\\mathbb C^d$. The same tuple of matrices is used at each site. Let $\\mathrm{uMPS}(D,d,N)$ be the image of this map",
+      "id": "uniform-trace-image",
+      "lean_fragment": "    let traceImage : Set ((Fin N → Fin d) → ℂ) :=\n      Set.range (fun matrices : Fin d → Matrix (Fin D) (Fin D) ℂ =>\n        fun word : Fin N → Fin d =>\n          ((List.ofFn (fun k : Fin N => matrices (word k))).prod).trace)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\mathrm{Cyc}^N(\\mathbb C^d)$ be the subspace of $(\\mathbb C^d)^{\\otimes N}$ fixed by cyclic rotation of the tensor factors.",
+      "id": "cyclic-fixed-space",
+      "lean_fragment": "    let cyclicSpace : Set ((Fin N → Fin d) → ℂ) :=\n      {tensor | ∀ word : Fin N → Fin d, tensor (word ∘ finRotate N) = tensor word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace image is constructible, so its Euclidean and Zariski closures agree.",
+      "id": "euclidean-closedness",
+      "lean_fragment": "    IsClosed traceImage → traceImage = cyclicSpace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every triple of positive integers $(D,d,N)$ with $D>1$, $d>1$, and $N>2$, if $\\mathrm{uMPS}(D,d,N)$ is closed, then\n$$\n\\mathrm{uMPS}(D,d,N)=\\mathrm{Cyc}^N(\\mathbb C^d).\n$$",
+      "id": "closed-image-fills-cyclic-space",
+      "lean_fragment": "    IsClosed traceImage → traceImage = cyclicSpace",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fdde5047c8f0d59d9a64265b8476dc25b07f2fcf",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the trace image in word coordinates and identifies the cyclic space by rotation invariance. It states the implication from Euclidean closedness to exact representation of every cyclic tensor at the given bond dimension.",
+      "credit": "Adam Czapliński, Mateusz Michałek and Tim Seynnaeve posed the conjecture in their preprint from two thousand nineteen. Their bond dimension two classification includes the surjective three-site case, which they credit to earlier work by Corey Harris, Mateusz Michałek and Emre Can Sertöz.",
+      "motivation": "Uniform matrix product states describe tensors on a ring using the same matrices at every site. The conjecture asks whether a closed family of these representations necessarily contains every cyclically symmetric tensor, outside the exceptional parameter regimes.",
+      "statement": "For a tuple of complex matrices $M=(M_0,\\ldots,M_{d-1})$ with $M_a\\in\\mathbb C^{D\\times D}$, define\n$$\nT_{D,d,N}(M)=\\sum_{0\\le i_0,\\ldots,i_{N-1}<d}\\operatorname{tr}(M_{i_0}\\cdots M_{i_{N-1}})\\,e_{i_0}\\otimes\\cdots\\otimes e_{i_{N-1}},\n$$\nwhere $e_0,\\ldots,e_{d-1}$ is the standard basis of $\\mathbb C^d$. The same tuple of matrices is used at each site. Let $\\mathrm{uMPS}(D,d,N)$ be the image of this map and let $\\mathrm{Cyc}^N(\\mathbb C^d)$ be the subspace of $(\\mathbb C^d)^{\\otimes N}$ fixed by cyclic rotation of the tensor factors.\n\nThe trace image is constructible, so its Euclidean and Zariski closures agree. The conjecture asserts that for every triple of positive integers $(D,d,N)$ with $D>1$, $d>1$, and $N>2$, if $\\mathrm{uMPS}(D,d,N)$ is closed, then\n$$\n\\mathrm{uMPS}(D,d,N)=\\mathrm{Cyc}^N(\\mathbb C^d).\n$$",
+      "title": "Closedness and surjectivity of the uniform matrix product state parametrization"
+    },
+    "zh": {
+      "contribution": "形式化用格点字的坐标描述有序矩阵乘积的迹，以循环移位不变刻画循环张量空间，陈述在给定键维数下，迹像的欧氏闭性蕴含每个循环对称张量都可精确表示。",
+      "credit": "Adam Czapliński、Mateusz Michałek 和 Tim Seynnaeve 在二〇一九年预印本中提出此猜想，并给出键维数为二时的分类。他们将其中三个格点的已知满射情形归功于 Corey Harris、Mateusz Michałek 和 Emre Can Sertöz 的早期工作。",
+      "motivation": "均匀矩阵乘积态用各格点共用的一组矩阵描述环上的张量。这个猜想问，在排除例外参数后，若这些矩阵能表示的张量构成闭集，是否每个循环对称张量都能由它们表示。",
+      "statement": "给定一组复矩阵 $M=(M_0,\\ldots,M_{d-1})$，其中 $M_a\\in\\mathbb C^{D\\times D}$，定义\n$$\nT_{D,d,N}(M)=\\sum_{0\\le i_0,\\ldots,i_{N-1}<d}\\operatorname{tr}(M_{i_0}\\cdots M_{i_{N-1}})\\,e_{i_0}\\otimes\\cdots\\otimes e_{i_{N-1}},\n$$\n其中 $e_0,\\ldots,e_{d-1}$ 是 $\\mathbb C^d$ 的标准基。各格点使用同一组矩阵。记 $\\mathrm{uMPS}(D,d,N)$ 为此映射的像，记 $\\mathrm{Cyc}^N(\\mathbb C^d)$ 为 $(\\mathbb C^d)^{\\otimes N}$ 中在张量因子循环移位下不变的子空间。\n\n迹参数化的像是可构造集，因此其欧氏闭包与扎里斯基闭包一致。猜想断言，对满足 $D>1$、$d>1$、$N>2$ 的每一组正整数 $(D,d,N)$，若 $\\mathrm{uMPS}(D,d,N)$ 是闭集，则\n$$\n\\mathrm{uMPS}(D,d,N)=\\mathrm{Cyc}^N(\\mathbb C^d).\n$$",
+      "title": "均匀矩阵乘积态迹参数化的闭性与满射性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-093240-3A01-ClosedUniformMatrixProductStatesFillCyclicTensorSpace",
+  "review_scope": {
+    "boundary_cases": "The source starts with positive integers and excludes unit bond dimension, unit physical dimension, and at most two sites. The Lean inequalities incorporate positivity and enforce exactly those exclusions.",
+    "correspondence": {
+      "conclusion": "The full trace image equals the entire cyclic fixed space. Thus each cyclic tensor has an exact representation with one shared tuple at the same fixed dimensions.",
+      "correspondence": "The ordered tensor basis identifies complex tensors with functions on site words. Ordered list products reproduce the trace coefficients, and precomposition by a generating site rotation gives the coefficient fixed-space condition.",
+      "definitions": "Definition Two dot One gives one shared tuple of arbitrary complex square matrices and its ordered trace product. Page five gives the cyclic subspace and identifies the two closures of the constructible image.",
+      "hypotheses": "The bond and physical dimensions exceed one and the number of sites exceeds two. The assumption at an admissible triple is that the full trace image is closed in the usual topology.",
+      "reviewer": "site-review-QQyjM7RGJbnrsI3mGNF2ztMx_hopcZjXSBM6bfxlYug",
+      "scope": "The target covers the separately numbered closedness conjecture within Question Two dot Three. It uses the original affine image, the exact exceptions, and the single implication stated in the conjecture.",
+      "source_statement": "Conjecture Three dot Seven on page nine of the first arXiv version states that outside Proposition Two dot Eight the uniform trace image is closed only if it fills the cyclic tensor space."
+    },
+    "dependencies": "The source definitions and the equality of the Euclidean and Zariski closures justify the models of the image and topology. The Lean statement uses Mathlib alone for finite types, complex matrices, traces, rotation and topology.",
+    "domains": "The parameters range over natural numbers subject to the strict bounds. Words are functions from the finite set of sites to the finite alphabet, with coefficients in the complex numbers and unrestricted complex matrix tuples.",
+    "nonvacuity": "The bond dimension two, physical dimension two, three-site example given in the proof of Theorem Three dot One lies in range and its image is closed because it fills the cyclic space.",
+    "preparer": "site-publication-fdde5047c8f0d59d9a64265b8476dc25b07f2fcf",
+    "reviewer": "site-review-QQyjM7RGJbnrsI3mGNF2ztMx_hopcZjXSBM6bfxlYug",
+    "source_sha256": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410",
+    "target_digest": "c0f8e74365bf129f10413819277054d24af7ed345162532fc0765ab8484a108d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Czapliński",
+      "Mateusz Michałek",
+      "Tim Seynnaeve"
+    ],
+    "locator": "Section Three, subsection One, Conjecture Three dot Seven, page nine of the preprint.",
+    "path": "README.md",
+    "prior_credit": "Czapliński, Michałek and Seynnaeve posed the conjecture and established the bond dimension two case in Theorem Three dot One and its proof. Corollaries Three dot Six and Three dot Eighteen give sufficient conditions for nonclosedness in the nontrivial range and for surjectivity, respectively.",
+    "revision": "fdde5047c8f0d59d9a64265b8476dc25b07f2fcf",
+    "sha256": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410"
+  },
+  "source_digest": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410",
+  "sources": {
+    "README.md": {
+      "sha256": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ D d N : ℕ, 1 < D → 1 < d → 2 < N →\n    let traceImage : Set ((Fin N → Fin d) → ℂ) :=\n      Set.range (fun matrices : Fin d → Matrix (Fin D) (Fin D) ℂ =>\n        fun word : Fin N → Fin d =>\n          ((List.ofFn (fun k : Fin N => matrices (word k))).prod).trace)\n    let cyclicSpace : Set ((Fin N → Fin d) → ℂ) :=\n      {tensor | ∀ word : Fin N → Fin d, tensor (word ∘ finRotate N) = tensor word}\n    IsClosed traceImage → traceImage = cyclicSpace\n",
+    "state": "preparing",
+    "target_digest": "c0f8e74365bf129f10413819277054d24af7ed345162532fc0765ab8484a108d"
+  },
+  "target_id": "proposition"
+}
