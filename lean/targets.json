@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-093240-3A01-ClosedUniformMatrixProductStatesFillCyclicTensorSpace",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a tuple of complex matrices $M=(M_0,\\ldots,M_{d-1})$ with $M_a\\in\\mathbb C^{D\\times D}$, define\n$$\nT_{D,d,N}(M)=\\sum_{0\\le i_0,\\ldots,i_{N-1}<d}\\operatorname{tr}(M_{i_0}\\cdots M_{i_{N-1}})\\,e_{i_0}\\otimes\\cdots\\otimes e_{i_{N-1}},\n$$\nwhere $e_0,\\ldots,e_{d-1}$ is the standard basis of $\\mathbb C^d$. The same tuple of matrices is used at each site. Let $\\mathrm{uMPS}(D,d,N)$ be the image of this map and let $\\mathrm{Cyc}^N(\\mathbb C^d)$ be the subspace of $(\\mathbb C^d)^{\\otimes N}$ fixed by cyclic rotation of the tensor factors.\n\nThe trace image is constructible, so its Euclidean and Zariski closures agree. The conjecture asserts that for every triple of positive integers $(D,d,N)$ with $D>1$, $d>1$, and $N>2$, if $\\mathrm{uMPS}(D,d,N)$ is closed, then\n$$\n\\mathrm{uMPS}(D,d,N)=\\mathrm{Cyc}^N(\\mathbb C^d).\n$$",
+          "title": "Closedness and surjectivity of the uniform matrix product state parametrization",
+          "value": "The conjecture would identify closedness with surjectivity onto the cyclic tensor space outside the exceptional parameter regimes. It concerns which cyclic tensors can be represented exactly by a uniform tuple of matrices at each fixed bond dimension."
+        },
+        "zh": {
+          "statement": "给定一组复矩阵 $M=(M_0,\\ldots,M_{d-1})$，其中 $M_a\\in\\mathbb C^{D\\times D}$，定义\n$$\nT_{D,d,N}(M)=\\sum_{0\\le i_0,\\ldots,i_{N-1}<d}\\operatorname{tr}(M_{i_0}\\cdots M_{i_{N-1}})\\,e_{i_0}\\otimes\\cdots\\otimes e_{i_{N-1}},\n$$\n其中 $e_0,\\ldots,e_{d-1}$ 是 $\\mathbb C^d$ 的标准基。各格点使用同一组矩阵。记 $\\mathrm{uMPS}(D,d,N)$ 为此映射的像，记 $\\mathrm{Cyc}^N(\\mathbb C^d)$ 为 $(\\mathbb C^d)^{\\otimes N}$ 中在张量因子循环移位下不变的子空间。\n\n迹参数化的像是可构造集，因此其欧氏闭包与扎里斯基闭包一致。猜想断言，对满足 $D>1$、$d>1$、$N>2$ 的每一组正整数 $(D,d,N)$，若 $\\mathrm{uMPS}(D,d,N)$ 是闭集，则\n$$\n\\mathrm{uMPS}(D,d,N)=\\mathrm{Cyc}^N(\\mathbb C^d).\n$$",
+          "title": "均匀矩阵乘积态迹参数化的闭性与满射性猜想",
+          "value": "该猜想若成立，将说明在例外参数范围之外，迹像闭合等价于迹参数化对循环对称张量空间满射。它关心在固定键维数下，哪些循环对称张量能由各格点共用的一组矩阵精确表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Czapliński",
+          "Mateusz Michałek",
+          "Tim Seynnaeve"
+        ],
+        "locator": "Section Three, subsection One, Conjecture Three dot Seven, page nine of the preprint.",
+        "path": "README.md",
+        "prior_credit": "Czapliński, Michałek and Seynnaeve posed the conjecture and established the bond dimension two case in Theorem Three dot One and its proof. Corollaries Three dot Six and Three dot Eighteen give sufficient conditions for nonclosedness in the nontrivial range and for surjectivity, respectively.",
+        "revision": "fdde5047c8f0d59d9a64265b8476dc25b07f2fcf",
+        "sha256": "f9c4e7ea9feb3c09aee06e679edff7c603c72b1b32c59203cf61760465644410"
+      },
+      "state": "preparing",
+      "target_digest": "c0f8e74365bf129f10413819277054d24af7ed345162532fc0765ab8484a108d"
+    }
+  }
 }
